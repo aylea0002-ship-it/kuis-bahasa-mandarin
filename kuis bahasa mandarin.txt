@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Bahasa Mandarin</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+padding:20px;
+max-width:800px;
+margin:auto;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h1{
+text-align:center;
+color:#d32f2f;
+}
+
+.question{
+margin:20px 0;
+}
+
+button{
+padding:10px 20px;
+background:#d32f2f;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🇨🇳 Kuis Bahasa Mandarin</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. "Halo" dalam bahasa Mandarin adalah...</p>
+<input type="radio" name="q1" value="A"> Xièxiè<br>
+<input type="radio" name="q1" value="B"> Nǐ hǎo<br>
+<input type="radio" name="q1" value="C"> Zàijiàn<br>
+</div>
+
+<div class="question">
+<p>2. "Terima kasih" dalam bahasa Mandarin adalah...</p>
+<input type="radio" name="q2" value="A"> Xièxiè<br>
+<input type="radio" name="q2" value="B"> Nǐ hǎo<br>
+<input type="radio" name="q2" value="C"> Wǒ ài nǐ<br>
+</div>
+
+<div class="question">
+<p>3. "Saya" dalam bahasa Mandarin adalah...</p>
+<input type="radio" name="q3" value="A"> Wǒ<br>
+<input type="radio" name="q3" value="B"> Nǐ<br>
+<input type="radio" name="q3" value="C"> Tā<br>
+</div>
+
+<div class="question">
+<p>4. Angka 8 dalam bahasa Mandarin adalah...</p>
+<input type="radio" name="q4" value="A"> Qī<br>
+<input type="radio" name="q4" value="B"> Jiǔ<br>
+<input type="radio" name="q4" value="C"> Bā<br>
+</div>
+
+<div class="question">
+<p>5. "Sampai jumpa" dalam bahasa Mandarin adalah...</p>
+<input type="radio" name="q5" value="A"> Zàijiàn<br>
+<input type="radio" name="q5" value="B"> Xièxiè<br>
+<input type="radio" name="q5" value="C"> Qǐng<br>
+</div>
+
+<button type="button" onclick="checkAnswers()">Lihat Nilai</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function checkAnswers(){
+
+let score = 0;
+
+if(document.querySelector('input[name="q1"]:checked')?.value==="B") score++;
+if(document.querySelector('input[name="q2"]:checked')?.value==="A") score++;
+if(document.querySelector('input[name="q3"]:checked')?.value==="A") score++;
+if(document.querySelector('input[name="q4"]:checked')?.value==="C") score++;
+if(document.querySelector('input[name="q5"]:checked')?.value==="A") score++;
+
+document.getElementById("result").innerHTML =
+"Nilai Anda: " + score + " / 5";
+}
+</script>
+
+</body>
+</html>
